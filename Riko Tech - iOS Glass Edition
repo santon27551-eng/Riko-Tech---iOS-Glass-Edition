@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riko Tech - Premium Service</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter (Mirip San Francisco Apple) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        // iOS Dark Mode Palette
+                        ios: {
+                            bg: '#000000',
+                            card: 'rgba(28, 28, 30, 0.5)',
+                            border: 'rgba(255, 255, 255, 0.1)',
+                            text: '#F5F5F7',
+                            muted: '#86868B',
+                            blue: '#0A84FF',
+                            green: '#32D74B',
+                            indigo: '#5E5CE6',
+                            orange: '#FF9F0A',
+                            pink: '#FF375F',
+                            teal: '#64D2FF'
+                        }
+                    },
+                    animation: {
+                        'aurora': 'aurora 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'pulse-glow': {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: .7, transform: 'scale(1.05)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background-color: #000000;
+            color: #F5F5F7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Mesh Background */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(10, 132, 255, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(94, 92, 230, 0.15), transparent 25%),
+                radial-gradient(circle at 50% 80%, rgba(50, 215, 75, 0.1), transparent 25%);
+            filter: blur(60px);
+        }
+
+        /* Apple VisionOS / iOS Glass Styles */
+        .glass-panel {
+            background: rgba(30, 30, 32, 0.6);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-icon-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        /* Typography Gradients */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .service-card { transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .service-card:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.2); }
+    </style>
+</head>
+<body class="antialiased selection:bg-ios-blue selection:text-white">
+
+    <!-- Background Ambient -->
+    <div class="ambient-bg"></div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2 group">
+                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-ios-blue to-ios-teal flex items-center justify-center text-white text-sm shadow-[0_0_15px_rgba(10,132,255,0.5)]">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <span class="font-bold text-xl tracking-tight text-white group-hover:text-ios-blue transition-colors">RikoTech.</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#layanan" class="text-sm font-medium text-ios-muted hover:text-white transition-colors">Layanan</a>
+                    <a href="#alur" class="text-sm font-medium text-ios-muted hover:text-white transition-colors">Cara Kerja</a>
+                    <a href="#kontak" class="text-sm font-medium text-ios-muted hover:text-white transition-colors">Lokasi</a>
+                    <a href="https://wa.me/6285651310811?text=Halo%20Riko%20Tech%2C%20saya%20ingin%20konsultasi%20servis%20perangkat.%20Bisa%20bantu%20cek%3F" target="_blank" class="bg-white text-black px-5 py-2 rounded-full text-sm font-semibold hover:scale-105 transition-transform">
+                        Chat Riko
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu (Glass) -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t-0 absolute w-full left-0">
+            <div class="px-4 py-6 space-y-4 flex flex-col">
+                <a href="#layanan" class="mobile-link text-white font-medium px-4 py-2 bg-white/5 rounded-xl">Layanan Ahli</a>
+                <a href="#alur" class="mobile-link text-white font-medium px-4 py-2 bg-white/5 rounded-xl">Cara Kerja</a>
+                <a href="#kontak" class="mobile-link text-white font-medium px-4 py-2 bg-white/5 rounded-xl">Lokasi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 flex items-center justify-center min-h-[90vh]">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div data-aos="zoom-in" data-aos-duration="1000" class="inline-flex items-center gap-2 mb-6 px-4 py-1.5 rounded-full glass-panel border border-white/10 text-ios-muted text-xs font-medium tracking-wide uppercase">
+                <span class="w-2 h-2 rounded-full bg-ios-green animate-pulse"></span> Sanggau, Kalimantan Barat
+            </div>
+            
+            <h1 data-aos="fade-up" data-aos-duration="1000" class="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
+                Pusat Perbaikan,<br>
+                <span class="bg-gradient-to-r from-ios-blue via-ios-indigo to-ios-pink text-gradient">Modifikasi & Hiburan.</span>
+            </h1>
+            
+            <p data-aos="fade-up" data-aos-delay="200" data-aos-duration="1000" class="text-ios-muted text-lg md:text-xl max-w-3xl mx-auto mb-10 font-light leading-relaxed">
+                Di era digital, perangkat elektronik adalah kebutuhan utama. Jangan terburu-buru membuang perangkat lama Anda. 
+                <strong class="text-white font-medium">Konsultasi Kerusakan GRATIS</strong>. Pengerjaan transparan, cepat, rapi, dengan harga bersahabat.
+            </p>
+
+            <div data-aos="fade-up" data-aos-delay="300" class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#layanan" class="bg-white text-black px-8 py-4 rounded-full font-semibold text-lg hover:scale-105 transition-transform shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                    Lihat Layanan
+                </a>
+                <a href="https://wa.me/6285651310811?text=Halo%20Riko%20Tech%2C%20saya%20ingin%20konsultasi%20servis%20perangkat.%20Bisa%20bantu%20cek%3F" target="_blank" class="glass-panel text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-ios-green"></i> Konsultasi Gratis
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-aos="fade-up" class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">Layanan Spesialis.</h2>
+                <p class="text-ios-muted text-lg">Solusi tuntas untuk setiap perangkat Anda.</p>
+            </div>
+
+            <div class="space-y-16">
+                
+                <!-- 1. HARDWARE SMARTPHONE -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col lg:flex-row gap-10 items-center">
+                    <!-- Visual Abstrak Kaca (Bebas Bug Gambar) -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-br from-ios-blue/20 to-blue-900/40 border border-ios-blue/30 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-ios-blue/40 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-solid fa-mobile-screen-button text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(10,132,255,0.8)] relative z-10"></i>
+                        <div class="absolute bottom-4 left-4 glass-icon-box px-3 py-1 rounded-full text-xs font-bold text-white"><i class="fa-solid fa-screwdriver-wrench text-ios-blue"></i> Hardware</div>
+                    </div>
+                    <!-- Teks Lengkap -->
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">1. Servis Hardware Smartphone</h3>
+                        <p class="text-ios-muted mb-6">Kerusakan fisik pada HP seringkali membuat aktivitas terhambat. Kami menangani perbaikan hardware dengan tingkat ketelitian tinggi, memastikan setiap komponen terpasang presisi dan aman.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white mb-1"><span class="text-ios-blue mr-2">●</span>Penggantian LCD & Touchscreen Presisi</h4>
+                                <p class="text-sm text-gray-400">Layar retak, pecah, menampilkan garis, blank hitam, atau sentuhan loncat-loncat (ghost touch). Pemasangan sangat rapi tanpa sisa lem yang mengganggu estetika HP Anda.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white mb-1"><span class="text-ios-blue mr-2">●</span>Penggantian Baterai Standar Pabrik</h4>
+                                <p class="text-sm text-gray-400">Solusi untuk baterai cepat habis (drop), persentase melompat, atau fisik baterai kembung. Kami mencocokkan kode baterai secara spesifik agar tegangan dan kapasitasnya sesuai bawaan.</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                    <h4 class="font-semibold text-white mb-1 text-sm"><i class="fa-solid fa-plug text-ios-blue mr-1"></i> Modul Pengecasan</h4>
+                                    <p class="text-xs text-gray-400">Memperbaiki port charger aus/berkarat. Fast charging normal kembali.</p>
+                                </div>
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                    <h4 class="font-semibold text-white mb-1 text-sm"><i class="fa-solid fa-volume-high text-ios-blue mr-1"></i> Audio & Sensor</h4>
+                                    <p class="text-xs text-gray-400">Servis speaker sember, mic mati, tombol power keras/macet.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. SOFTWARE ANDROID -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col-reverse lg:flex-row gap-10 items-center">
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">2. Spesialis Software HP Android</h3>
+                        <p class="text-ios-muted mb-6">Masalah software bisa membuat HP lumpuh total. Layanan kami memulihkan sistem keamanan Android Anda dengan cepat dan aman.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0 mt-1"><i class="fa-solid fa-unlock-keyhole text-ios-green"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Solusi Lupa Kunci Layar</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Jasa buka kunci untuk kasus Lupa Pola, Lupa PIN, dan Lupa Password layar tanpa proses yang ribet.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0 mt-1"><i class="fa-solid fa-shield text-ios-green"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Bypass FRP / Nyangkut Akun Google</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Solusi tuntas untuk HP yang tidak bisa masuk ke menu utama karena meminta login akun Google lama setelah di-reset pabrik.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0 mt-1"><i class="fa-brands fa-android text-ios-green"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Mendukung Ekosistem Lengkap</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Menangani Samsung, Oppo, Realme, Xiaomi, Poco, Vivo, iQOO, Infinix, Tecno & Itel. Kompatibel dari seri lawas hingga patch keamanan terbaru.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual Abstrak Android -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-bl from-ios-green/20 to-green-900/40 border border-ios-green/30 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-ios-green/40 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-brands fa-android text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(50,215,75,0.8)] relative z-10"></i>
+                        <div class="absolute top-4 right-4 glass-icon-box px-3 py-1 rounded-full text-xs font-bold text-white"><i class="fa-solid fa-code text-ios-green"></i> Software</div>
+                    </div>
+                </div>
+
+                <!-- 3. iPHONE EXCLUSIVE -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col lg:flex-row gap-10 items-center">
+                    <!-- Visual Abstrak Apple -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-tr from-gray-500/20 to-gray-800/40 border border-white/20 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-white/20 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-brands fa-apple text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(255,255,255,0.6)] relative z-10"></i>
+                        <div class="absolute bottom-4 right-4 glass-icon-box px-3 py-1 rounded-full text-xs font-bold text-white"><i class="fa-solid fa-lock-open text-gray-300"></i> Unlock</div>
+                    </div>
+                    <!-- Teks Lengkap -->
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">3. Layanan Eksklusif iPhone</h3>
+                        <p class="text-ios-muted mb-6">iPhone terkunci iCloud (Activation Lock / layar Hello)? Kami membangkitkan kembali iPhone Anda menggunakan tool bypass premium berlisensi global (iRemoval Pro) yang terbukti sangat stabil.</p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-clock text-gray-400"></i> Kategori 1 (Model Lama: iPhone 6 - X)</h4>
+                                <p class="text-sm text-gray-400">Menggunakan metode bypass khusus (tool free / iRemoval Pro) optimal untuk arsitektur mesin lama (WiFi Only). iOS 12 hingga iOS 16.7.x.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white mb-1 flex items-center gap-2"><i class="fa-solid fa-crown text-yellow-500"></i> Kategori 2 (Premium: iPhone XR - 16 Pro Max)</h4>
+                                <p class="text-sm text-gray-400">iRemoval Pro Premium Edition eksklusif. Menembus iOS 17.x hingga 18.x ke atas (XR/XS hingga 18.7.3, 11 ke atas hingga 26.1).</p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+                                <div class="bg-ios-green/10 rounded-2xl p-3 border border-ios-green/20">
+                                    <h4 class="font-semibold text-ios-green text-sm">Sinyal Aktif (Untethered)</h4>
+                                    <p class="text-xs text-gray-400 mt-1">Khusus A12+. Seluler (Data, Telepon, SMS) normal 100%. Login iCloud aman.</p>
+                                </div>
+                                <div class="bg-ios-blue/10 rounded-2xl p-3 border border-ios-blue/20">
+                                    <h4 class="font-semibold text-ios-blue text-sm">WiFi Only (No Signal)</h4>
+                                    <p class="text-xs text-gray-400 mt-1">Alternatif hemat. Berubah layaknya iPad. (TIDAK disarankan Reset Pabrik).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. PLAYSTATION -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col-reverse lg:flex-row gap-10 items-center">
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">4. Pusat Modifikasi & Game PS</h3>
+                        <p class="text-ios-muted mb-6">Sebagai PS Game Center di Sanggau, kami menangani perawatan, perbaikan komponen, hingga modifikasi software PS3, PS4 & PS5.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white text-sm"><i class="fa-solid fa-fan text-ios-indigo mr-2"></i>Cleaning & Repaste</h4>
+                                <p class="text-xs text-gray-400 mt-1">Pembersihan debu total & ganti Thermal Paste agar tidak overheat.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white text-sm"><i class="fa-solid fa-skull-crossbones text-ios-indigo mr-2"></i>Servis BLOD/YLOD</h4>
+                                <p class="text-xs text-gray-400 mt-1">Penanganan konsol mati total atau nyala tanpa display.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white text-sm"><i class="fa-solid fa-gamepad text-ios-indigo mr-2"></i>Perbaikan Stik</h4>
+                                <p class="text-xs text-gray-400 mt-1">Atasi analog drift, karet robek, atau tombol tidak responsif.</p>
+                            </div>
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white text-sm"><i class="fa-solid fa-rocket text-ios-indigo mr-2"></i>Upgrade SSD</h4>
+                                <p class="text-xs text-gray-400 mt-1">Ganti HDD ke SSD agar booting dan loading game jauh lebih cepat.</p>
+                            </div>
+                            <div class="col-span-1 md:col-span-2 bg-ios-indigo/10 rounded-2xl p-4 border border-ios-indigo/20">
+                                <h4 class="font-semibold text-white"><i class="fa-solid fa-compact-disc text-ios-indigo mr-2"></i>Jailbreak (HEN) & Isi Game</h4>
+                                <p class="text-sm text-gray-400 mt-1">Instalasi HEN untuk berhemat tanpa beli kaset fisik. Jasa isi game digital lengkap (Action, Update Bola terbaru) dijamin work 100%.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual Abstrak PS -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-br from-ios-indigo/20 to-purple-900/40 border border-ios-indigo/30 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-ios-indigo/40 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-brands fa-playstation text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(94,92,230,0.8)] relative z-10"></i>
+                        <div class="absolute top-4 left-4 glass-icon-box px-3 py-1 rounded-full text-xs font-bold text-white"><i class="fa-solid fa-gamepad text-ios-indigo"></i> Console</div>
+                    </div>
+                </div>
+
+                <!-- 5. LAPTOP & PC -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col lg:flex-row gap-10 items-center">
+                    <!-- Visual Abstrak PC -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-tr from-ios-orange/20 to-orange-900/40 border border-ios-orange/30 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-ios-orange/40 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-solid fa-laptop-code text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(255,159,10,0.8)] relative z-10"></i>
+                    </div>
+                    <!-- Teks Lengkap -->
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">5. Laptop, PC & Data Recovery</h3>
+                        <p class="text-ios-muted mb-6">Layanan komprehensif untuk komputer dan laptop, dari perbaikan kelistrikan hingga pengamanan data berharga.</p>
+                        
+                        <div class="space-y-4">
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0 bg-ios-orange/20"><i class="fa-solid fa-hard-drive text-ios-orange"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Jasa Recovery Harddisk & Data Hilang</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Spesialis mengembalikan data penting (foto, video, dokumen) dari harddisk yang terformat, partisi hilang, harddisk eksternal/internal tidak terbaca (raw/minta format), data terhapus permanen, hingga flashdisk rusak. Jangan panik, data Anda bisa diselamatkan!</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0"><i class="fa-brands fa-windows text-ios-orange"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Instal Ulang & Perbaikan Hardware</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Clean install Windows 10/11 + aplikasi lengkap. Ganti LCD pecah, keyboard eror, engsel patah, baterai bocor, dan upgrade RAM/SSD.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start">
+                                <div class="w-10 h-10 rounded-full glass-icon-box flex items-center justify-center shrink-0"><i class="fa-solid fa-futbol text-ios-orange"></i></div>
+                                <div>
+                                    <h4 class="font-semibold text-white">Jasa Instal Game PC (PES, dll)</h4>
+                                    <p class="text-sm text-gray-400 mt-1">Instalasi game PC bebas error, termasuk eFootball/PES patch terbaru (jersey, transfer, stadion) disesuaikan spesifikasi PC Anda.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6. TV DIGITAL -->
+                <div data-aos="fade-up" class="service-card glass-panel rounded-[2rem] p-6 md:p-10 flex flex-col-reverse lg:flex-row gap-10 items-center">
+                    <div class="w-full lg:w-3/5">
+                        <h3 class="text-3xl font-bold mb-4 text-white">6. TV Digital & Android Box</h3>
+                        <p class="text-ios-muted mb-6">Pusat hiburan keluarga kini ada di tangan Anda! Kami menyediakan unit baru hingga inovasi perangkat lama.</p>
+                        
+                        <div class="space-y-3">
+                            <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                <h4 class="font-semibold text-white"><span class="text-ios-pink mr-2">●</span>Penjualan Paket TV Voucher</h4>
+                                <p class="text-sm text-gray-400 mt-1">Menjual paket voucher dan pemasangan receiver parabola resmi (K-Vision, Nex Parabola, Transvision) untuk siaran jernih & olahraga eksklusif.</p>
+                            </div>
+                            <div class="bg-ios-pink/10 rounded-2xl p-4 border border-ios-pink/30 relative overflow-hidden">
+                                <div class="absolute right-0 top-0 w-24 h-24 bg-ios-pink/20 rounded-full blur-xl -mr-10 -mt-10"></div>
+                                <h4 class="font-semibold text-ios-pink flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles"></i> Sulap Laptop Lama Jadi Android TV</h4>
+                                <p class="text-sm text-white/80 mt-1">Ubah laptop menganggur jadi Android TV Box super ngebut (Dual Boot). Tonton langsung atau via HDMI. <strong class="text-white">Bayar DI AKHIR setelah dicek!</strong></p>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                    <h4 class="font-semibold text-white text-sm">Paket Aplikasi Hiburan</h4>
+                                    <p class="text-xs text-gray-400 mt-1">Hanya <strong class="text-ios-pink">Rp 100rb / 6 Bulan</strong>. Live Bola, Bioskop, YT Tanpa Iklan. Via Wi-Fi/Tethering.</p>
+                                </div>
+                                <div class="bg-white/5 rounded-2xl p-4 border border-white/5">
+                                    <h4 class="font-semibold text-white text-sm">Jual STB Android Baru</h4>
+                                    <p class="text-xs text-gray-400 mt-1">Unit mesin Set Top Box siap pakai <strong class="text-ios-pink">Rp 600.000</strong>. (Pre-Order DP 50%, siap maks 1 minggu).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Visual Abstrak TV -->
+                    <div class="w-full lg:w-2/5 aspect-square md:aspect-video lg:aspect-square rounded-[1.5rem] bg-gradient-to-bl from-ios-pink/20 to-pink-900/40 border border-ios-pink/30 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute w-32 h-32 bg-ios-pink/40 rounded-full blur-2xl animate-pulse-glow"></div>
+                        <i class="fa-solid fa-tv text-7xl md:text-9xl text-white drop-shadow-[0_0_20px_rgba(255,55,95,0.8)] relative z-10"></i>
+                        <div class="absolute bottom-4 right-4 glass-icon-box px-3 py-1 rounded-full text-xs font-bold text-white"><i class="fa-solid fa-play text-ios-pink"></i> Media</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Alur Kerja -->
+    <section id="alur" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-aos="fade-up" class="text-center mb-16">
+                <h2 class="text-3xl font-bold tracking-tight mb-2 text-white">Proses Sederhana.</h2>
+                <p class="text-ios-muted">Transparan dari awal hingga akhir.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div data-aos="fade-up" data-aos-delay="100" class="glass-panel p-6 rounded-3xl text-center">
+                    <div class="w-14 h-14 mx-auto glass-icon-box rounded-full flex items-center justify-center text-xl text-white mb-4"><i class="fa-brands fa-whatsapp"></i></div>
+                    <h4 class="font-semibold text-white mb-2">1. Konsultasi</h4>
+                    <p class="text-sm text-gray-400">Hubungi WA atau datang ceritakan keluhan perangkat.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="glass-panel p-6 rounded-3xl text-center">
+                    <div class="w-14 h-14 mx-auto glass-icon-box rounded-full flex items-center justify-center text-xl text-white mb-4"><i class="fa-solid fa-magnifying-glass"></i></div>
+                    <h4 class="font-semibold text-white mb-2">2. Cek & Estimasi</h4>
+                    <p class="text-sm text-gray-400">Pengecekan mesin mendetail & estimasi harga (Gratis).</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="glass-panel p-6 rounded-3xl text-center border-ios-blue/30 bg-ios-blue/10">
+                    <div class="w-14 h-14 mx-auto bg-ios-blue rounded-full flex items-center justify-center text-xl text-white mb-4 shadow-[0_0_15px_rgba(10,132,255,0.5)]"><i class="fa-solid fa-wrench"></i></div>
+                    <h4 class="font-semibold text-white mb-2">3. Eksekusi</h4>
+                    <p class="text-sm text-gray-300">Dikerjakan teliti jika Anda menyetujui biayanya.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400" class="glass-panel p-6 rounded-3xl text-center">
+                    <div class="w-14 h-14 mx-auto glass-icon-box rounded-full flex items-center justify-center text-xl text-white mb-4"><i class="fa-solid fa-check"></i></div>
+                    <h4 class="font-semibold text-white mb-2">4. Selesai</h4>
+                    <p class="text-sm text-gray-400">Perangkat normal kembali. Pengerjaan rapi & bergaransi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kontak & Footer -->
+    <section id="kontak" class="py-24 relative border-t border-white/10 glass-panel bg-black/40 mt-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold tracking-tight mb-6 text-white">Hubungi Teknisi Kami.</h2>
+            <p data-aos="fade-up" data-aos-delay="100" class="text-ios-muted text-lg mb-10 max-w-2xl mx-auto">Jangan biarkan kerusakan kecil merembet. Percayakan urusan servis dan modifikasi Anda kepada ahlinya.</p>
+            
+            <div data-aos="zoom-in" data-aos-delay="200" class="flex flex-col sm:flex-row justify-center items-center gap-6 mb-16">
+                <a href="https://wa.me/6285651310811?text=Halo%20Riko%20Tech%2C%20saya%20ingin%20konsultasi%20servis%20perangkat.%20Bisa%20bantu%20cek%3F" target="_blank" class="w-full sm:w-auto bg-ios-green text-black px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(50,215,75,0.3)]">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Riko
+                </a>
+                <a href="https://maps.app.goo.gl/STWudMNxQmaxeZ1F6" target="_blank" class="w-full sm:w-auto glass-panel text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-white/10 transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-location-dot"></i> Google Maps
+                </a>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="300" class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left border-t border-white/10 pt-10">
+                <div>
+                    <h4 class="text-white font-semibold mb-1">📍 Alamat</h4>
+                    <p class="text-gray-400 text-sm">Sanggau, Kalimantan Barat</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-1">📱 Telepon / WA</h4>
+                    <p class="text-gray-400 text-sm">0856-5131-0811</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-1">📸 Instagram</h4>
+                    <a href="https://www.instagram.com/_riko.setiawan27554" target="_blank" class="text-ios-blue hover:text-white transition-colors text-sm">@_riko.setiawan27554</a>
+                </div>
+            </div>
+            
+            <p class="text-gray-600 text-sm mt-16 pt-8 border-t border-white/5">
+                &copy; 2024 Riko Tech Sanggau. Kepuasan Anda Adalah Prioritas Kami.
+            </p>
+        </div>
+    </section>
+
+    <!-- Floating WA -->
+    <a href="https://wa.me/6285651310811?text=Halo%20Riko%20Tech%2C%20saya%20ingin%20konsultasi%20servis%20perangkat.%20Bisa%20bantu%20cek%3F" target="_blank" class="fixed bottom-6 right-6 z-[99] bg-ios-green text-black w-14 h-14 rounded-full shadow-[0_0_20px_rgba(50,215,75,0.4)] flex items-center justify-center text-3xl hover:scale-110 transition-transform">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init animasi
+        AOS.init({ once: true, offset: 30, duration: 800 });
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const icon = btn.querySelector('i');
+        const links = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        // Auto close menu on click
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+    </script>
+</body>
+</html>
